@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>REGISTRATION PAGE</title>
+    <style>
+        body {
+                background-image: url();
+                background-color: #b3a7e3;
+                size: 1200px;   
+            } 
+        td {
+            font-size : 20px;
+            padding: 15px;
+            border: 1px solid #4b0404;
+            text-align: left;
+            }
+        h1 {
+            border-style: solid;
+            color: #062ea6;
+           }
+    </style>
+</head>
+<body>
+    <h1> Hello New User ! Please fill your Information</h1>
+    <form action = "/register" method = "POST">
+        <table  align = "center" font-size = 12px>
+             <tr>
+                <td><label>User Name</label></td>
+                <td><input type = "text" name = "username" required></td>
+            </tr>
+             <tr>
+                <td><label>password</label></td>
+                <td><input type = "password" name = "password" required></td>
+            </tr>
+             <tr>
+                <td><label>email</label></td>
+                <td><input type = "email" name = "email"></td>
+            </tr>
+             <tr>
+                <td><label>Phone number</label></td>
+                <td><input type ="number"   name = "phone_number" required></td>
+            </tr>
+            <tr>
+                <td><label>Address</label></td>
+                <td><input type = "text" name = "address"></td>
+            </tr>
+             <tr>
+                <td><label>pin code</label></td>
+                <td><input type ="number"   name = "pincode" ></td>
+            </tr>
+            <tr>
+                <td > <input type = "submit"  value = "submit"></td>
+            </tr>
+        </table>
+    </form>
+    <strong><sharp><h4 style = "color: #fa0606;" >*After this you will be rediected to home page.Please remember username and password and log in*</h4></sharp></strong>
+</body>
+</html>

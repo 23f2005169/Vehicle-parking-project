@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>LOGIN PAGE</title>
+    <style>
+        body{
+            background-color: rgb(243, 171, 247);
+            display: flex;
+            justify-content: center; /* Centers horizontally */
+            align-items: center;     /* Centers vertically */
+            height: 100vh;           /* Full viewport height */
+            margin: 0;
+        }
+        input[type="text"] {
+                font-size: 30px;
+                }
+        input[type="password"] {
+                font-size: 30px;
+                }
+    </style>
+</head>
+<body>
+    <form action = "/login" method = "POST">
+        <table style="font-size: 50px;text-align: center;">
+            <tr>
+                <td><label>Username:      </label></td>
+                <td><input type = "text" name = "username" required></td>
+            </tr>
+             <tr>
+                <td><label>password:  </label></td>
+                <td><input type = "password" name = "password" required></td>
+            <tr>
+                <td colspan="2" style="text-align: center;"> <input type = "submit" value = "log in " style = "font-size: 40px; background-color: aqua; "></td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>
