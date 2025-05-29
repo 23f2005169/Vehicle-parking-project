@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New lots</title>
+    
+     <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f1f1f1;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px 0;
+            background-color: #FFD700 ;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 300px;
+            margin: 0 auto;
+            background-color: #FFEA00;
+            padding: 20px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        label {
+            font-weight: bold;
+            /* margin-bottom: 500px; */
+        }
+
+        input[type="text"] {
+            padding: 8px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        input[type="submit"] {
+            text-align: center;
+            padding: 8px 16px;
+            background-color: #CC0000;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        input[type="number"] {
+            padding: 8px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        
+    </style>
+</head>  
+<body>
+    <h1>Add New Lots</h1>
+    <form action="/Add_lots" method="POST" id="create-form">
+        <table align = "center" font-size = 20px>
+        <tr>
+            <td><label>prime_location: </label></td>
+            <td><input type="text" name="prime_location" required /></td>
+        </tr><br>
+        <tr>
+            <td><label>Address :</label></td>
+            <td><input type="text" name=address required /></td>
+        </tr><br>
+        <tr>
+            <td><label>pincode:</label></td>
+            <td><input type="number" name="pincode" required /></td>
+        </tr><br>
+        <tr>
+            <td><label>price:</label></td>
+            <td><input type ="number"   name="price" required /></td>
+        </tr><br>
+        <tr>
+            <td><label>max_spots :</label></td>
+            <td><input type ="number"   name="max_spots" required /></td>
+        </tr><br>
+        <tr>
+            <td><input type="submit" value="Submit"></td>
+        </tr>
+        </table>
+    </form>  
+</body>
+</html>

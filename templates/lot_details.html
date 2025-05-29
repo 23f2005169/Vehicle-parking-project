@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Parking Lots</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        table {
+            width: 90%;
+            border-collapse: collapse;
+            margin: 20px auto;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #333;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .btn {
+            padding: 6px 10px;
+            margin: 2px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .edit { background-color: #4CAF50; color: white; }
+        .delete { background-color: #f44336; color: white; }
+        .view { background-color: #2196F3; color: white; }
+    </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">All Parking Lots</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Prime Location</th>
+            <th>Address</th>
+            <th>Pin Code</th>
+            <th>Price (per hr)</th>
+            <th>Max Spots</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Example row: Replace with backend data -->
+        {% for lot in lots %}
+    <tr>
+        <td>{{ lot.id }}</td>
+        <td>{{ lot.prime_location }}</td>
+        <td>{{ lot.address }}</td>
+        <td>{{ lot.pincode }}</td>
+        <td>{{ lot.price }}</td>
+        <td>{{ lot.max_number_of_spots }}</td>
+        <td>
+        <a href="/admin_dashboard/lot_details/edit/{{ lot.id }}" class="btn edit">Edit</a>
+        <a href="/admin_dashboard/lot_details/delete/{{ lot.id }}" class="btn delete">Delete</a>
+        <a href="/admin_dashboard/lot_details/spot_list/{{ lot.id }}" class="btn view">View Spots</a>
+    </td>
+</tr>
+        {% endfor %}
+        <!-- Loop and populate more rows from Flask backend -->
+    </tbody>
+</table>
+
+<div style="text-align:center; margin-top: 20px;">
+    <a href="/Add_lots" class="btn" style="background-color: orange; color: white;">+ Add New Lot</a>
+</div>
+
+</body>
+</html>
