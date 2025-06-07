@@ -1,0 +1,26 @@
+ <div style="text-align:center; margin-top: 20px;">
+    <a href="/user_dashboard/{{name}}/search_spot" class="btn" style="background-color: orange; color: white;">Book A Spot </a>
+</div> 
+        
+from here on this is search function
+<form action="{{ url_for('search') }}" method="POST" class="d-flex my-3">
+    <input type="text" name="query" placeholder="Search location..." class="form-control me-2" required>
+    <button type="submit" class="btn btn-primary">Search</button>
+</form> 
+<!-- <div style="text-align:center; margin-top: 20px;">
+    <a href="{{ url_for('reserved_spots',username = username ,spot = spot, lot_id = lot_id  ) }}" class="btn" style="background-color: orange; color: white;">Go to reserved spots</a>
+</div> -->
+ <table>
+        <tr class="header">
+            <th class="header">
+                <h2 style="text-align: left;"> Welcome! {{username}} |</h2>
+                <h2 style="text-align:center;"><a href="/user_dashboard/{{username}}" class="home">Home |</a></h2>
+                 <h2 style="text-align: center;"><a href="/user_dashboard/parking_history">Parking History |</a></h2>
+                 <h2 style="text-align: center;"><a href="/user_dashboard/summary_user">Summary |</a></h2>
+                <h2 style="text-align: center;"><a href="/">Logout</a></h2>
+                <h2 style="text-align: right;" class="profile"><a href="/edit_profile">Profile</a></h2> 
+            </th>
+        </tr>
+    </table>
+
+    

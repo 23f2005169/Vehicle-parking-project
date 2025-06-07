@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking History</title>
+    <style>
+    body {
+            font-family: Arial, sans-serif;
+        }
+        table {
+            width: 90%;
+            border-collapse: collapse;
+            margin: 20px auto;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #333;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        </style>
+</head>
+<body>
+    <body>
+
+<h2 style="text-align:center;">All Reservations</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Spot Id</th>
+            <th>Location</th>
+            <th>Vehicle Number</th>
+            
+            <th>parking_timestamp</th>
+            <th>release_timestamp</th>
+            <th>Spot Status</th>
+            <th>Price (per hr)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for i in reservatn %}
+    <tr>
+        <td>{{ i.id }}</td>
+        <td>{{ i.spot_id }}</td>
+        <td>{{ i.parking_spot.parking_lot.prime_location  }}</td>
+        <td>{{ i.vehicle_number }}</td>
+        <td>{{ i.parking_timestamp or 'Not started' }}</td>
+        <td>{{ i.release_timestamp or 'Not released' }}</td>
+        <td>{{ i.parking_spot.status }}</td>
+        <td> {{i.parking_cost}}</td>
+</tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+</body>
+</body>
+</html>
