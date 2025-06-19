@@ -418,7 +418,9 @@ def spot_list(lot_id):
     
   spots = parking_spot.query.filter_by(lot_id =lot_id).all()
   return render_template('spot_list.html', lot=lot, spots=spots)
-#--
+
+
+
 @app.route("/admin_dashboard/lot_details/spot_list/spot_details/<int:spot_id>" , methods = ["GET","POST"]) 
 def spot_details(spot_id):
     spot = parking_spot.query.get(spot_id)
