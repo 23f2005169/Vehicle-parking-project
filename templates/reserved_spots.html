@@ -5,23 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reserved Spots</title>
     <style>
-        a{
-            color:black;
+        body{
+            background-color: #FFF9C4;
         }
-        h2{
-            display: inline;
-            margin-right: 10px;
-            
-            padding: 20px 0;
-            /* background-color: #333; */
-            color: #fff;
-            margin-bottom: 20px;
-        }
-        
         table {
             width: 90%;
             border-collapse: collapse;
-            margin: 20px auto;
+            margin: 20px auto;  /* space on left and right */
         }
         th, td {
             padding: 10px;
@@ -31,16 +21,9 @@
         th {
             background-color: #f2f2f2;
         }
-        .home{
-            color: white;
-        }
+    
         a{
             color: white;
-        }
-        .header{
-            background-color:#228B22 ;
-            color: white;
-            width: 100%;
         }
         .btn {
             padding: 6px 10px;
@@ -49,29 +32,51 @@
             border-radius: 4px;
             cursor: pointer;
         }
-        .profile{
-            margin-left: 100px;
-        }
         .btn-link {
             display: inline-block;
             padding: 10px 20px;
-            background-color: #1e3a8a; /* Forest green */
+            background-color: #1E3A8A;  /* Navy Blue */
             color: white;
             text-decoration: none;
             border-radius: 5px;
             font-size: 16px;
-            border:white;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            border: none;
             cursor: pointer;
-        }
+            }
+
         .btn-link:hover {
-            background-color: #854ecb;
-        }
+            background-color: #3b82f6; /* Lighter blue on hover */
+            color: white;
+            text-decoration: none;
+            }
+        .header-bar { 
+                background-color: #228B22;
+                color: white;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 15px 30px;
+                flex-wrap: wrap; /* optional if you want it responsive */
+                font-size: 20px;
+                font-weight: bold;
+                
+}
     </style>
 </head>
 <body>
+    <div class="header-bar">
+    <span >Welcome! {{ username }}</span>|
+    <a href="/user_dashboard/{{ username }}" >Home</a>|
+    <a href="{{ url_for('parking_history', username=username) }}" >Parking History</a>|
+    <a href="{{url_for('user_summary',username = username)}}" >Summary</a>|
+    <a href="/">Logout</a>|
+    <a href="{{ url_for('edit_profile', username=username) }}" >Edit Info</a>
+</div>
 
 <h1>Reserved Spots</h1>
-
+{% if spots %}
 <table border="1">
     <tr>
         <th>Spot ID</th>
@@ -82,7 +87,7 @@
     {% for sp in spots %}
     <tr>
         <td>{{ sp.spot_id }}</td>
-        <td>{{ sp.lot_id }}</td>
+        <td>{{ sp.parking_spot.lot_id }}</td>
         <td>{{ sp.vehicle_number }}</td>
         <td>
             {% if sp.parking_spot.status == "R" %}
@@ -93,5 +98,8 @@
     </tr>
     {% endfor %}
 </table>
+{% else %}
+<h1>Currently,there are no reservations</h1>
+{% endif %}
 </body>
 </html>

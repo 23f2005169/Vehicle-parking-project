@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>admin_summary</title>
+    <style>
+        .header-bar { 
+                background-color: #228B22;
+                color: white;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 15px 30px;
+                flex-wrap: wrap; /* optional if you want it responsive */
+                font-size: 20px;
+                font-weight: bold;
+        }
+        .search-button {
+                font-size: 24px;
+                padding: 10px 20px;
+                background-color: #4CAF50;
+                color: white;
+                border: none;
+                border-radius: 10px;
+                cursor: pointer;
+            }
+
+            .search-button:hover {
+                background-color: #215d24;
+            }
+            a{
+                color: white;
+            }
+        </style>
+</head>
+<body>
+    <div class="header-bar">
+    <span >Welcome! Admin</span>|
+    <a href="/admin_dashboard" >Home </a>|
+    <a href="/admin_dashboard/user_details">Users</a>|
+    <a href="{{url_for('admin_search')}}">Search</a>|
+    <a href="{{url_for('admin_summary')}}">Summary</a>|
+    <a href="/">Logout</a>
+</div>
+<br>
+<br>
+    <h1>Which summary would you like to see ?</h1>
+<br>
+     <a href="/admin_dashboard/admin_summary/revenue_summary">
+    <button type="button" class="search-button">Revenue Summary</button>
+    </a>
+    
+     <a href="/admin_dashboard/admin_summary/lot_summary">
+    <button type="button" class="search-button">(Available / Occupied )Lots Summary</button>
+  </a>
+</body>
+</html>

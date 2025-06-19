@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>user details</title>
-    <style>
+    <!-- <style>
         body {
             font-family: Arial, sans-serif;
         }
@@ -30,12 +30,54 @@
         .edit { background-color: #4CAF50; color: white; }
         .delete { background-color: #f44336; color: white; }
         .view { background-color: #2196F3; color: white; } */
+    </style> -->
+    <style>
+        body{
+            background-color: #FFF9C4;
+            font-family: Arial, sans-serif;
+        }
+        table {
+            width: 90%;
+            border-collapse: collapse;
+            margin: 20px auto;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #333;
+            text-align: center;
+        }
+        th {
+            background-color: #FFD700;
+        }
+    
+        a{
+            color: white;
+        }
+        .header-bar { 
+                background-color: #228B22;
+                color: white;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 15px 30px;
+                flex-wrap: wrap; /* optional if you want it responsive */
+                font-size: 20px;
+                font-weight: bold;
+        }
     </style>
 </head>
 <body>
+    <div class="header-bar">
+    <span >Welcome! Admin</span>|
+    <a href="/admin_dashboard" >Home </a>|
+    <a href="/admin_dashboard/user_details">Users</a>|
+    <a href="{{url_for('admin_search')}}">Search</a>|
+    <a href="{{url_for('admin_summary')}}">Summary</a>|
+    <a href="/">Logout</a>
+</div>
     
 <h2 style="text-align:center;">Registered Users</h2>
-
+{% if users %}
 <table>
     <thead>
         <tr>
@@ -60,8 +102,10 @@
     </tr>
         {% endfor %}
     </tbody>
+
 </table>
-
-
+{% else %}
+<h3>No Users Found</h3>
+{% endif %}
 </body>
 </html>

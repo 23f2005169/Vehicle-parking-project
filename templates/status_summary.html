@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <h2>Parking Lot Spot Status</h2>
+<canvas id="statusBarChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const statusCtx = document.getElementById('statusBarChart').getContext('2d');
+
+  const lotNames = {{ lot_status | map(attribute='lot_name') | list | tojson }};
+  const availableCounts = {{ lot_status | map(attribute='available') | list | tojson }};
+  const occupiedCounts = {{ lot_status | map(attribute='occupied') | list | tojson }};
+
+  new Chart(statusCtx, {
+    type: 'bar',
+    data: {
+      labels: lotNames,
+      datasets: [
+        {
+          label: 'Available Spots',
+          data: availableCounts,
+          backgroundColor: 'rgba(54, 162, 235, 0.6)'
+        },
+        {
+          label: 'Occupied Spots',
+          data: occupiedCounts,
+          backgroundColor: 'rgba(54, 222, 235, 0.6)'
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        title: {
+          display: true,
+          text: 'Available vs. Occupied Spots per Lot'
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          stepSize: 1
+        }
+      }
+    }
+  });
+</script>
+ 
+</body>
+</html>

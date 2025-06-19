@@ -2,9 +2,14 @@
 <html lang="en">
 <head>
     <title>SUCCESS</title>
+    <style>
+        body{
+            background-color: #ecffc4;
+        }
+    </style>
 </head>
 <body>
     <h1>Dear User,{{placeholder}}</h1>
-    <a href = "/login">LOGIN to continue or refresh </a>
+    <a href = "{{url_for('user_dashboard',username = username)}}">Go To Home Page </a>
 </body>
 </html>

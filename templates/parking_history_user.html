@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Parking History</title>
     <style>
-    body {
-            font-family: Arial, sans-serif;
+        body{
+            background-color:bisque
         }
         table {
             width: 90%;
             border-collapse: collapse;
-            margin: 20px auto;
+            margin: 20px auto;  /* space on left and right */
         }
         th, td {
             padding: 10px;
@@ -21,12 +21,62 @@
         th {
             background-color: #f2f2f2;
         }
-        </style>
+    
+        a{
+            color: white;
+        }
+        .btn {
+            padding: 6px 10px;
+            margin: 2px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn-link {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #1E3A8A;  /* Navy Blue */
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+            }
+
+        .btn-link:hover {
+            background-color: #3b82f6; /* Lighter blue on hover */
+            color: white;
+            text-decoration: none;
+            }
+        .header-bar { 
+                background-color: #228B22;
+                color: white;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 15px 30px;
+                flex-wrap: wrap; /* optional if you want it responsive */
+                font-size: 20px;
+                font-weight: bold;
+                
+}
+    </style>
 </head>
 <body>
-    <body>
+    <div class="header-bar">
+    <span >Welcome! {{ username }}</span>|
+    <a href="/user_dashboard/{{ username }}" >Home</a>|
+    <a href="{{ url_for('parking_history', username=username) }}" >Parking History</a>|
+    <a href="{{url_for('user_summary',username = username)}}" >Summary</a>|
+    <a href="/">Logout</a>|
+    <a href="{{ url_for('edit_profile', username=username) }}" >Edit Info</a>
+</div>    
 
-<h2 style="text-align:center;">All Reservations</h2>
+{% if reservatn %}
+<h1 style="text-align:center;">Parking History - All Reservations</h1>
 
 <table>
     <thead>
@@ -57,7 +107,8 @@
         {% endfor %}
     </tbody>
 </table>
-
-</body>
+{% else %}
+<h1>No Parking History Available</h1>
+{% endif %}
 </body>
 </html>

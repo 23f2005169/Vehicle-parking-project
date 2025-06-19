@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Spot Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        table {
+            width: 90%;
+            border-collapse: collapse;
+            margin: 20px auto;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #333;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .btn {
+            padding: 6px 10px;
+            margin: 2px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .edit { background-color: #4CAF50; color: white; }
+        .delete { background-color: #f44336; color: white; }
+        .view { background-color: #2196F3; color: white; }
+    </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">All Parking Lots</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Spot ID</th>
+            <th>User ID</th>
+            <th>Username</th>
+            <th>Vehicle Number</th>
+            <th>Parking Timestamp</th>
+        </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td>{{ r.spot_id }}</td>
+        <td>{{ r.user_id }}</td>
+        <td>{{ r.user.username }}</td>
+        <td>{{ r.vehicle_number }}</td>
+        <td>{{ r.parking_timestamp }}</td>
+
+</tr>
+    </tbody>
+</table>
+
+
+</body>
+</html>

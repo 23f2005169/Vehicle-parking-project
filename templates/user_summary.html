@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      body{
+        background-color: bisque;
+      }
+    </style>
+    
+</head>
+<body>
+    <h2>Your Parking Lot Usage Summary</h2>
+ <canvas id="lotUsageChart"></canvas> <!-- It’s like a blank sheet where Chart.js will draw your chart.
+The id="lotUsageChart" is how you identify it in JavaScript. -->
+
+<script>
+  const lotNames = {{ lot_names | tojson }};
+  const usageCounts = {{ usage_counts | tojson }};
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const ctx = document.getElementById('lotUsageChart').getContext('2d');
+  const lotUsageChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels:  lotNames ,   //X axis
+      datasets: [{
+        label: 'Number of Times A LOt is Used',
+        data: usageCounts,
+        backgroundColor: 'rgba(54, 162, 235, 0.6)',  /*Bar color*/
+        borderColor: 'rgba(54, 162, 235, 1)', /* Outline color for each bar*/
+        borderWidth: 1  /*How thick the outline is*/
+      }]
+    },
+    options: {
+      responsive: true,   /*	Chart auto-resizes if the window size changes*/
+      plugins: {    
+        title: {  /* --------------|   Show a title at the top*/
+          display: true, /* -------|     */
+          text: 'Your Parking Lot Usage'  /*The actual title text*/
+        }
+      },
+      scales: {
+        y: {
+            beginAtZero: true,
+            ticks: {
+                stepSize: 1   // ✅ Force ticks every 1 unit — so only whole numbers!
+    }
+  }
+}
+    }
+  });
+</script>
+</body>
+</html>

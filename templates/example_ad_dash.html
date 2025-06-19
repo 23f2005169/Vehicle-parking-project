@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* Navigation Header */
+        .header-bar {
+            background-color: #228B22;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            flex-wrap: wrap;
+            font-size: 18px;
+        }
+
+        .header-left {
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            color: #ffdd57;
+        }
+
+        /* Content Area */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container h3 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .action-links a {
+            display: inline-block;
+            margin: 10px 0;
+            padding: 10px 16px;
+            background-color: #1E3A8A;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .action-links a:hover {
+            background-color: #3b82f6;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <div class="header-bar">
+        <div class="header-left">Welcome, Admin</div>
+        <div class="nav-links">
+            <a href="/admin_dashboard">Home</a>
+            <a href="/admin_dashboard/user_details">Users</a>
+            <a href="{{ url_for('admin_search') }}">Search</a>
+            <a href="/admin_summary">Summary</a>
+            <a href="/">Logout</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h3>Manage Parking Lots</h3>
+        <div class="action-links">
+            <a href="/admin_dashboard/lot_details">View Lot Details</a><br>
+            <a href="/Add_lots">+ Add New Lots</a>
+        </div>
+    </div>
+
+</body>
+</html>

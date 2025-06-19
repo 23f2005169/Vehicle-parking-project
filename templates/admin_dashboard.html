@@ -4,22 +4,89 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin dashboard</title>
+    <style>
+        body{
+            background-color: #FFF9C4;
+        }
+        table {
+            width: 90%;
+            border-collapse: collapse;
+            margin: 20px auto;  /* space on left and right */
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #333;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    
+        a{
+            color: white;
+        }
+        .btn {
+            padding: 6px 10px;
+            margin: 2px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn-link {
+            margin-top: 5%;
+            margin-left: 40%;
+            text-align: center;
+            display: inline-block;
+            padding: 20px 20px;
+            background-color: #1E3A8A;  /* Navy Blue */
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 20px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+            }
+
+        .btn-link:hover {
+            background-color: #3b82f6; /* Lighter blue on hover */
+            color: white;
+            text-decoration: none;
+            }
+        .header-bar { 
+                background-color: #228B22;
+                color: white;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 15px 30px;
+                flex-wrap: wrap; /* optional if you want it responsive */
+                font-size: 20px;
+                font-weight: bold;
+                
+}
+    </style>
 </head>
 <body>
+    <div class="header-bar">
+    <span >Welcome! Admin</span>|
+    <a href="/admin_dashboard" >Home </a>|
+    <a href="/admin_dashboard/user_details">Users</a>|
+    <a href="{{url_for('admin_search')}}">Search</a>|
+    <a href="{{url_for('admin_summary')}}">Summary</a>|
+    <a href="/">Logout</a>
+</div>
     
-        <h1>Welcome Admin</h1><!--
-    --> <a href ="/admin_dashboard">Home</a>|
-        <a href="/admin_dashboard/user_details">Users</a>|
-        <a href="/Search_admindash">Search</a>|
-        <a href = "/">Logout</a>|
-        <table>
-            <tr>
-                <th></th>
-            </tr>
-        </table>
-        <a href ="/admin_dashboard/lot_details">lot details </a><br>
+    
         
-        <a href="/Add_lots">+ Add lots</a>
-        <!-- <a href="{{ url_for('Add_lots') }}">+ Add lots</a> -->
+<form action="/admin_dashboard/lot_details" method="get">
+    <button class="btn-link">lot details</button>
+</form>
+<br>  
+<form action="/Add_lots" method="get">
+    <button class="btn-link">+ Add lots</button>
+</form>      
+        
 </body>
 </html>

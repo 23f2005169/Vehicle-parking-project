@@ -40,7 +40,7 @@
     <thead>
         <tr>
             <th>Parking Spot </th>
-            <th>Status</th>77
+            <th>Status</th>
             <th>Actions</th>
         </tr>
     </thead>
@@ -49,7 +49,7 @@
         <tr>
             <td>{{ loop.index }}</td>
             <td>{{spot.status}}</td>
-            {%if spot.status == "O" %}
+            {%if spot.status == "O" or spot.status == "R" %}
                 <td><a href = "/admin_dashboard/lot_details/spot_list/spot_details/{{spot.id}}" class = "btn details">Details</a></td>
             {% else %}
                 <td><a href = "/admin_dashboard/lot_details/spot_list/spot_delete/{{spot.id}}" class = "btn delete">Delete Spot</a></td>
