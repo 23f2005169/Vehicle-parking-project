@@ -94,7 +94,7 @@ def add_user():
             db.session.add(user(username=username , password = password , email = email , phone_number = phone_number, address = address , pincode = pincode))
             db.session.commit()
             return render_template("reg_success.html",placeholder = "registration is done")
-        elif exists :  #mauybe it causes trouble , bee cautious
+        elif exists :  
             return render_template("exists.html")
         else:
             "wrong requesst"
