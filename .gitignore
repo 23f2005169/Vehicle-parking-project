@@ -1,2 +1,5 @@
-.env is virtual env name 
+env is virtual env name 
  app development project 
+ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+ env/Scripts/activate
+ pip install -r requirements.txt
